@@ -32,7 +32,9 @@ public class DogWalkCompany
      * Precondition: 0 <= hour <= 23
      */
     public int numAvailableDogs(int hour)
-    { return 0; }
+    {
+        return schedule[hour];
+    }
 
     /**
      * Decreases, by numberDogsWalked, the number of dogs available for a walk
@@ -41,7 +43,9 @@ public class DogWalkCompany
      * numberDogsWalked > 0
      */
     public void updateDogs(int hour, int numberDogsWalked)
-    { /* implementation not shown */ }
+    {
+        schedule[hour] -= numberDogsWalked;
+    }
 
 /* There may be instance variables, constructors,
 and methods that are not shown. */

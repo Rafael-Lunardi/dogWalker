@@ -12,7 +12,10 @@ public class DogWalker
      * Precondition: max > 0
      */
     public DogWalker(int max, DogWalkCompany comp)
-    { /* implementation not shown */ }
+    {
+        maxDogs = max;
+        company = comp;
+    }
 
     /**
      * Takes at least one dog for a walk during the time specified by
@@ -21,7 +24,19 @@ public class DogWalker
      * maxDogs > 0
      */
     public int walkDogs(int hour)
-    { return 0;}
+    {
+        int dogs = company.numAvailableDogs(hour);
+        if (dogs < maxDogs)
+        {
+            company.updateDogs(hour, dogs);
+            return dogs;
+        }
+        else
+        {
+            company.updateDogs(hour, maxDogs);
+            return maxDogs;
+        }
+    }
 
     /**
      * Performs an entire dog-walking shift and returns the amount
@@ -30,7 +45,20 @@ public class DogWalker
      * maxDogs > 0
      */
     public int dogWalkShift(int startHour, int endHour)
-    { /* to be implemented in part (b) */ return 0;}
+    {
+        int pay = 0;
+        while (startHour <= endHour)
+        {
+            int dogs = walkDogs(startHour);
+            pay += dogs * 5;
+            if (dogs == maxDogs || startHour >= 9 && startHour <= 17)
+            {
+                pay += 3;
+            }
+            startHour++;
+        }
+        return pay;
+    }
 
 /* There may be instance variables, constructors,
 and methods that are not shown. */
